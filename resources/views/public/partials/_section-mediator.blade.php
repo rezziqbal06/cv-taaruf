@@ -116,8 +116,30 @@
                 </div>
 
                 @if (session('inquiry_success'))
-                    <div class="rounded-[10px] border border-[#16A34A]/25 bg-[#16A34A]/8 p-4 text-[14px] text-[#166534]">
-                        {{ session('inquiry_success') }}
+                    <div class="rounded-[10px] border border-[#16A34A]/25 bg-[#16A34A]/8 p-4 space-y-3 text-[14px] text-[#166534]">
+                        <p>{{ session('inquiry_success') }}</p>
+                        @if (session('inquiry_whatsapp_url'))
+                            <div>
+                                <a
+                                    id="inquiry-whatsapp-redirect"
+                                    href="{{ session('inquiry_whatsapp_url') }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-center gap-2 h-9 px-4 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white text-[13px] font-medium transition-colors duration-150"
+                                >
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                    <span>Kirim ke WhatsApp Perantara</span>
+                                </a>
+                            </div>
+                            <script>
+                                window.addEventListener('DOMContentLoaded', function () {
+                                    var link = document.getElementById('inquiry-whatsapp-redirect');
+                                    if (link) {
+                                        window.open(link.href, '_blank', 'noopener,noreferrer');
+                                    }
+                                });
+                            </script>
+                        @endif
                     </div>
                 @endif
 

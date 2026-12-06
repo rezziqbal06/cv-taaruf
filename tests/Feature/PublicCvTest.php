@@ -54,6 +54,11 @@ class PublicCvTest extends TestCase
 
         $response->assertRedirect(route('cv.show') . '#perantara');
         $response->assertSessionHas('inquiry_success');
+        $response->assertSessionHas('inquiry_whatsapp_url', function ($url) {
+            return is_string($url)
+                && str_contains($url, 'https://wa.me/6285220103877?text=')
+                && str_contains($url, 'Aisyah');
+        });
 
         $this->assertDatabaseHas('taaruf_inquiries', [
             'sender_name' => 'Bapak Hasan',
