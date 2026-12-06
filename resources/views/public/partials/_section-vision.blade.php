@@ -67,11 +67,6 @@
                         {{ $profile->wife_criteria }}
                     </p>
                 </div>
-
-                <div class="pt-4 border-t border-[var(--cv-border-dark)] flex items-center justify-between text-[12px] text-[#A1A1AA]">
-                    <span>Prioritas: Agama & Akhlak</span>
-                    <span>Sesuai Sunnah</span>
-                </div>
             </article>
         @endif
 

@@ -7,7 +7,7 @@
                 <span>Manhaj, Aqidah & Ibadah</span>
             </div>
             <h2 class="text-[24px] sm:text-[32px] leading-[1.18] tracking-[-0.02em] font-normal text-white max-w-2xl">
-                Prinsip beragama di atas Al-Qur'an dan As-Sunnah sesuai pemahaman Salafush Shalih
+                Prinsip beragama di atas Al-Qur'an dan As-Sunnah sesuai pemahaman Ulama
             </h2>
         </div>
 
@@ -27,25 +27,21 @@
                 'num' => '01',
                 'title' => 'Aqidah & Kajian Rutin',
                 'text' => trim(collect([$profile->manhaj_aqidah, $profile->regular_studies])->filter()->implode("\n\n")),
-                'tags' => ['Ahlus Sunnah', 'Manhaj Salaf', 'Majelis Ilmu'],
             ],
             [
                 'num' => '02',
                 'title' => 'Ibadah Wajib & Sunnah',
                 'text' => trim(collect([$profile->obligatory_worship, $profile->sunnah_habits])->filter()->implode("\n\n")),
-                'tags' => ['Shalat Berjamaah', 'Rawatib', 'Tilawah Harian', 'Puasa Sunnah'],
             ],
             [
                 'num' => '03',
                 'title' => 'Penampilan & Adab Harian',
                 'text' => trim((string) $profile->syari_appearance),
-                'tags' => ['Laa Isbal', 'Jenggot', 'Bebas Rokok & Musik'],
             ],
             [
                 'num' => '04',
                 'title' => 'Adab & Mekanisme Ta\'aruf',
                 'text' => trim((string) $profile->taaruf_mechanism),
-                'tags' => ['Tanpa Khalwat', 'Via Wali / Perantara', 'Nadzor Syar\'i'],
             ],
         ])->filter(fn ($block) => filled($block['text']))->values();
     @endphp
@@ -62,17 +58,10 @@
                     </h3>
                 </div>
 
-                <div class="{{ $loop->first ? 'md:col-span-5' : 'md:col-span-8' }} space-y-4">
+                <div class="{{ $loop->first ? 'md:col-span-5' : 'md:col-span-8' }}">
                     <p class="text-[14px] sm:text-[15px] leading-[1.7] text-[#D4D4D8] whitespace-pre-line">
                         {{ $block['text'] }}
                     </p>
-                    <div class="flex flex-wrap gap-2">
-                        @foreach ($block['tags'] as $tag)
-                            <span class="inline-flex items-center h-7 px-3 rounded-full border border-[var(--cv-border-dark)] bg-white/[0.04] text-[12px] text-[#A1A1AA]">
-                                {{ $tag }}
-                            </span>
-                        @endforeach
-                    </div>
                 </div>
 
                 @if ($loop->first)
