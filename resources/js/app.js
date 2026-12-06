@@ -1,5 +1,6 @@
 import { createIcons, icons } from 'lucide';
 import { initImageCompressor } from './image-compressor';
+import { initAdminPhotoApi } from './admin-photos';
 
 document.addEventListener('DOMContentLoaded', () => {
     // Render Lucide icons uniformly
@@ -102,20 +103,28 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Clean /unslop auto-advancing hero photo carousel (dots + mobile touch swipe)
+    // Clean /unslop auto-advancing fade hero photo carousel (dots + mobile touch swipe)
     const carousel = document.querySelector('[data-hero-carousel]');
     if (carousel) {
-        const track = carousel.querySelector('[data-carousel-track]');
+        const slides = Array.from(carousel.querySelectorAll('[data-carousel-slide]'));
         const dots = Array.from(carousel.querySelectorAll('[data-carousel-dot]'));
-        const total = Number(carousel.dataset.total || 0);
+        const total = slides.length;
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         let current = 0;
         let autoTimer = null;
 
         const goToSlide = (index) => {
-            if (total <= 1 || !track) return;
+            if (total <= 1) return;
             current = (index + total) % total;
-            track.style.transform = `translateX(-${current * 100}%)`;
+
+            slides.forEach((slide, idx) => {
+                const active = idx === current;
+                slide.classList.toggle('opacity-100', active);
+                slide.classList.toggle('z-[1]', active);
+                slide.classList.toggle('opacity-0', !active);
+                slide.classList.toggle('z-0', !active);
+                slide.classList.toggle('pointer-events-none', !active);
+            });
 
             dots.forEach((dot, idx) => {
                 const active = idx === current;
@@ -201,6 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Initialize client-side image compression on admin photo input
+    // Initialize client-side image compression and non-reloading gallery API on admin
     initImageCompressor();
+    initAdminPhotoApi();
 });

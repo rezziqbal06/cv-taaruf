@@ -101,13 +101,14 @@ export function initImageCompressor() {
     const input = document.querySelector('[data-compress-images]');
     if (!input) return;
 
+    const dropzone = document.querySelector('[data-photo-dropzone]');
     const queueBox = document.getElementById('photo-compression-queue');
     const summaryEl = document.getElementById('photo-compression-summary');
     const statusTextEl = document.getElementById('photo-compression-status');
     const submitBtns = document.querySelectorAll('[data-profile-submit]');
 
-    input.addEventListener('change', async (e) => {
-        const files = Array.from(e.target.files ?? []).filter((f) => f.type.startsWith('image/'));
+    const processSelectedFiles = async (rawFiles) => {
+        const files = Array.from(rawFiles ?? []).filter((f) => f.type.startsWith('image/'));
         if (files.length === 0) {
             if (queueBox) queueBox.classList.add('hidden');
             return;
@@ -179,6 +180,9 @@ export function initImageCompressor() {
                         : 0;
                     summaryEl.textContent = `${results.length} foto siap diunggah · Total ${formatBytes(totalOrig)} → ${formatBytes(totalComp)} (-${totalSaved}%).`;
                 }
+                if (statusTextEl) {
+                    statusTextEl.textContent = 'Kompresi selesai. Klik "Unggah ke Galeri" untuk menyimpan.';
+                }
             }
         } catch (err) {
             console.error(err);
@@ -193,5 +197,36 @@ export function initImageCompressor() {
                 }
             });
         }
+    };
+
+    input.addEventListener('change', (e) => {
+        processSelectedFiles(e.target.files);
     });
+
+    if (dropzone) {
+        ['dragenter', 'dragover'].forEach((evtName) => {
+            dropzone.addEventListener(evtName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzone.dataset.dragover = 'true';
+            });
+        });
+
+        ['dragleave', 'dragend'].forEach((evtName) => {
+            dropzone.addEventListener(evtName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzone.dataset.dragover = 'false';
+            });
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropzone.dataset.dragover = 'false';
+            if (e.dataTransfer?.files?.length) {
+                processSelectedFiles(e.dataTransfer.files);
+            }
+        });
+    }
 }

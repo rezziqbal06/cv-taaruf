@@ -202,11 +202,53 @@ class AdminPanelTest extends TestCase
         ])->assertRedirect(route('admin.photos.index'));
         $this->assertSame('blurred', $profile->fresh()->photo_visibility);
 
+        // Toggle individual photo show/hide switch
+        $this->assertTrue($second->fresh()->is_visible);
+        $this->actingAs($admin)->patch(route('admin.photos.toggle', $second))
+            ->assertRedirect(route('admin.photos.index'));
+        $this->assertFalse($second->fresh()->is_visible);
+
         // Delete photo
         $this->actingAs($admin)->delete(route('admin.photos.destroy', $first))
             ->assertRedirect(route('admin.photos.index'));
         $this->assertCount(1, $profile->fresh()->photos);
         Storage::disk('public')->assertMissing($first->path);
+    }
+
+    public function test_admin_photo_crud_returns_json_for_api_requests(): void
+    {
+        Storage::fake('public');
+        $this->seed(DatabaseSeeder::class);
+
+        $admin = User::query()->first();
+
+        $uploadRes = $this->actingAs($admin)->postJson(route('admin.photos.store'), [
+            'photos' => [
+                UploadedFile::fake()->image('api-foto.jpg', 800, 1000)->size(120),
+            ],
+            'caption' => 'API Foto',
+        ]);
+
+        $uploadRes->assertOk()
+            ->assertJson(['ok' => true])
+            ->assertJsonCount(1, 'photos');
+
+        $photoId = $uploadRes->json('photos.0.id');
+
+        $this->actingAs($admin)
+            ->patchJson(route('admin.photos.toggle', $photoId))
+            ->assertOk()
+            ->assertJsonPath('photo.is_visible', false);
+
+        $this->actingAs($admin)
+            ->patchJson(route('admin.photos.update', $photoId), ['caption' => 'Updated'])
+            ->assertOk()
+            ->assertJsonPath('photo.caption', 'Updated');
+
+        $this->actingAs($admin)
+            ->deleteJson(route('admin.photos.destroy', $photoId))
+            ->assertOk()
+            ->assertJsonCount(0, 'photos');
     }
 
     public function test_admin_can_update_inquiry_status(): void

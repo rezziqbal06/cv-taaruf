@@ -13,6 +13,7 @@ class TaarufProfilePhoto extends Model
         'path',
         'caption',
         'is_primary',
+        'is_visible',
         'sort_order',
     ];
 
@@ -20,6 +21,7 @@ class TaarufProfilePhoto extends Model
     {
         return [
             'is_primary' => 'boolean',
+            'is_visible' => 'boolean',
             'sort_order' => 'integer',
         ];
     }

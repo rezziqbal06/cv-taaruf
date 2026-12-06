@@ -85,8 +85,9 @@
 
         @if ($hasPermission)
             @php
-                $secondaryPhoto = ($profile->photos->count() > 1 && $profile->photo_visibility === 'visible')
-                    ? $profile->photos->skip(1)->first()
+                $visiblePhotos = $profile->photos->where('is_visible', true)->values();
+                $secondaryPhoto = ($visiblePhotos->count() > 1 && $profile->photo_visibility === 'visible')
+                    ? $visiblePhotos->skip(1)->first()
                     : null;
             @endphp
 

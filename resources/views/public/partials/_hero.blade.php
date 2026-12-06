@@ -1,102 +1,101 @@
 <section class="space-y-4" data-reveal>
     @php
-        $galleryPhotos = $profile->photos;
+        $galleryPhotos = $profile->photos->where('is_visible', true)->values();
         $hasPhotos = $galleryPhotos->isNotEmpty() && $profile->photo_visibility !== 'hidden';
         $hasMultiple = $galleryPhotos->count() > 1 && $profile->photo_visibility !== 'hidden';
         $isBlurred = $profile->photo_visibility === 'blurred';
     @endphp
 
-    {{-- Architectural Hero Showcase Card with Clean /unslop Carousel --}}
+    {{-- Architectural Hero Showcase Card (Mobile: original full-bleed | Desktop: split portrait frame) --}}
     <div
         class="relative rounded-[20px] overflow-hidden bg-[#1D2024] text-white border border-[var(--cv-border)]"
         @if ($hasMultiple) data-hero-carousel data-total="{{ $galleryPhotos->count() }}" @endif
     >
-        <div class="relative min-h-[460px] sm:min-h-[540px] flex flex-col justify-between p-4 sm:p-7">
-            {{-- Carousel Slides / Single Photo / Architectural Backdrop --}}
-            @if ($hasPhotos)
-                <div class="absolute inset-0 overflow-hidden">
-                    <div
-                        data-carousel-track
-                        class="flex h-full w-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                    >
+        <div class="relative min-h-[460px] flex flex-col justify-between md:grid md:grid-cols-12 md:items-stretch md:min-h-[520px]">
+            {{-- Text / Info Column (Overlay on Mobile, Left Split on Desktop) --}}
+            <div class="relative z-10 flex-1 flex flex-col justify-between p-4 sm:p-6 md:p-9 lg:p-10 md:col-span-7">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="inline-flex items-center rounded-[10px] bg-white/95 text-[var(--cv-text)] px-3.5 py-2 shadow-[0_1px_2px_rgba(0,0,0,0.08)] max-w-[260px]">
+                        <div class="min-w-0 leading-tight">
+                            <p class="text-[12px] font-medium truncate">{{ $profile->ready_status }}</p>
+                            <p class="text-[11px] text-[var(--cv-muted)] truncate">{{ $profile->marital_status }}</p>
+                        </div>
+                    </div>
+
+                    <div class="hidden md:block text-right text-[12px] text-white/80 font-mono tabular-nums leading-snug">
+                        <p>{{ $profile->age }} tahun</p>
+                        <p>{{ $profile->current_city }}</p>
+                    </div>
+                </div>
+
+                <div class="pt-40 md:pt-12 space-y-3">
+                    @if ($hasMultiple)
+                        <div class="no-print flex items-center gap-1.5" role="tablist" aria-label="Pilih foto galeri">
+                            @foreach ($galleryPhotos as $index => $photoItem)
+                                <button
+                                    type="button"
+                                    data-carousel-dot="{{ $index }}"
+                                    data-active="{{ $index === 0 ? 'true' : 'false' }}"
+                                    aria-label="Tampilkan foto {{ $index + 1 }}"
+                                    class="h-1 rounded-full transition-[width,background-color] duration-200 cursor-pointer {{ $index === 0 ? 'w-5 bg-white' : 'w-2 bg-white/40 hover:bg-white/70' }}"
+                                ></button>
+                            @endforeach
+                        </div>
+                    @endif
+
+                    <h1 class="font-sans font-medium text-[28px] sm:text-[40px] lg:text-[52px] leading-[1.04] tracking-[-0.03em] text-white">
+                        {{ $profile->full_name }}
+                    </h1>
+                </div>
+            </div>
+
+            {{-- Portrait Carousel Column (Full-bleed on Mobile, Uncropped Portrait Frame on Desktop) --}}
+            <div class="absolute inset-0 z-0 md:static md:z-auto md:col-span-5 md:p-5 md:flex md:items-center md:justify-center md:bg-[#141517]/50">
+                <div class="relative w-full h-full md:aspect-[4/5] md:h-auto md:max-w-[360px] md:rounded-[14px] overflow-hidden bg-[#141517]">
+                    @if ($hasPhotos)
                         @foreach ($galleryPhotos as $index => $photoItem)
-                            <div class="relative h-full w-full shrink-0">
+                            <div
+                                data-carousel-slide
+                                class="absolute inset-0 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] {{ $index === 0 ? 'opacity-100 z-[1]' : 'opacity-0 z-0 pointer-events-none' }}"
+                            >
                                 <img
                                     src="{{ $photoItem->url }}"
                                     alt="{{ $photoItem->caption ?: 'Foto profil ' . $profile->full_name . ' (' . ($index + 1) . ')' }}"
                                     data-carousel-img
                                     data-blurred="{{ $isBlurred ? 'true' : 'false' }}"
-                                    class="w-full h-full object-cover object-top transition-[filter,transform] duration-300 {{ $isBlurred ? 'blur-lg scale-105' : '' }}"
+                                    class="w-full h-full object-cover object-top md:object-contain transition-[filter,transform] duration-300 {{ $isBlurred ? 'blur-lg scale-105' : '' }}"
                                 >
                             </div>
                         @endforeach
-                    </div>
-                </div>
-                <div
-                    class="absolute inset-0 pointer-events-none"
-                    style="background: linear-gradient(to top, rgba(17, 17, 19, 0.86) 0%, rgba(17, 17, 19, 0.28) 30%, transparent 55%);"
-                    aria-hidden="true"
-                ></div>
-            @else
-                <img
-                    src="{{ asset('images/cv/hero-backdrop.webp') }}"
-                    alt="Arsitektur minimalis halaman ta'aruf"
-                    class="absolute inset-0 w-full h-full object-cover opacity-80"
-                >
-                <div
-                    class="absolute inset-0 pointer-events-none"
-                    style="background: linear-gradient(to top, rgba(17, 17, 19, 0.88) 0%, rgba(17, 17, 19, 0.34) 40%, rgba(17, 17, 19, 0.20) 100%);"
-                    aria-hidden="true"
-                ></div>
-            @endif
 
-            {{-- Hero Top Metadata --}}
-            <div class="relative z-10 flex items-start justify-between gap-3">
-                <div class="inline-flex items-center rounded-[10px] bg-white/95 text-[var(--cv-text)] px-3.5 py-2 shadow-[0_1px_2px_rgba(0,0,0,0.08)] max-w-[260px]">
-                    <div class="min-w-0 leading-tight">
-                        <p class="text-[12px] font-medium truncate">{{ $profile->ready_status }}</p>
-                        <p class="text-[11px] text-[var(--cv-muted)] truncate">{{ $profile->marital_status }}</p>
-                    </div>
-                </div>
+                        {{-- Mobile-only bottom readability scrim --}}
+                        <div
+                            class="md:hidden absolute inset-0 z-[2] pointer-events-none"
+                            style="background: linear-gradient(to top, rgba(17, 17, 19, 0.86) 0%, rgba(17, 17, 19, 0.28) 30%, transparent 55%);"
+                            aria-hidden="true"
+                        ></div>
 
-                <div class="flex flex-col items-end gap-2">
-                    @if ($hasPhotos && $isBlurred)
-                        <button
-                            type="button"
-                            data-toggle-photo
-                            class="no-print h-8 px-3 rounded-full bg-white/95 text-[var(--cv-text)] text-[12px] font-medium hover:bg-white transition-colors duration-150 cursor-pointer"
-                        >
-                            Lihat Foto
-                        </button>
-                    @endif
-
-                    <div class="hidden sm:block text-right text-[12px] text-white/85 font-mono tabular-nums leading-snug">
-                        <p>{{ $profile->age }} tahun</p>
-                        <p>{{ $profile->current_city }}</p>
-                    </div>
-                </div>
-            </div>
-
-            {{-- Hero Bottom Anchor --}}
-            <div class="relative z-10 pt-40 sm:pt-48 space-y-3">
-                @if ($hasMultiple)
-                    <div class="no-print flex items-center gap-1.5" role="tablist" aria-label="Pilih foto galeri">
-                        @foreach ($galleryPhotos as $index => $photoItem)
+                        @if ($isBlurred)
                             <button
                                 type="button"
-                                data-carousel-dot="{{ $index }}"
-                                data-active="{{ $index === 0 ? 'true' : 'false' }}"
-                                aria-label="Tampilkan foto {{ $index + 1 }}"
-                                class="h-1 rounded-full transition-[width,background-color] duration-200 cursor-pointer {{ $index === 0 ? 'w-5 bg-white' : 'w-2 bg-white/40 hover:bg-white/70' }}"
-                            ></button>
-                        @endforeach
-                    </div>
-                @endif
-
-                <div>
-                    <h1 class="font-sans font-medium text-[28px] sm:text-[46px] md:text-[58px] leading-[1.02] tracking-[-0.03em] text-white">
-                        {{ $profile->full_name }}
-                    </h1>
+                                data-toggle-photo
+                                class="no-print absolute top-4 right-4 md:top-auto md:bottom-3 md:right-3 z-20 h-8 px-3 rounded-full bg-white/95 text-[var(--cv-text)] text-[12px] font-medium hover:bg-white transition-colors duration-150 cursor-pointer"
+                            >
+                                Lihat Foto
+                            </button>
+                        @endif
+                    @else
+                        <img
+                            src="{{ asset('images/cv/hero-backdrop.webp') }}"
+                            alt="Arsitektur minimalis halaman ta'aruf"
+                            class="w-full h-full object-cover opacity-85"
+                        >
+                        <div
+                            class="md:hidden absolute inset-0 pointer-events-none"
+                            style="background: linear-gradient(to top, rgba(17, 17, 19, 0.88) 0%, rgba(17, 17, 19, 0.34) 40%, rgba(17, 17, 19, 0.20) 100%);"
+                            aria-hidden="true"
+                        ></div>
+                    @endif
                 </div>
             </div>
         </div>

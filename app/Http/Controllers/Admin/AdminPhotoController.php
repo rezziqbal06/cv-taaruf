@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\TaarufProfile;
 use App\Models\TaarufProfilePhoto;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -22,7 +23,7 @@ class AdminPhotoController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request): RedirectResponse|JsonResponse
     {
         $profile = TaarufProfile::query()->with('photos')->firstOrFail();
 
@@ -55,18 +56,29 @@ class AdminPhotoController extends Controller
                 'path' => $path,
                 'caption' => $request->input('caption'),
                 'is_primary' => $makePrimary && $index === 0,
+                'is_visible' => true,
                 'sort_order' => $nextOrder,
             ]);
         }
 
         $this->syncProfilePrimaryPhoto($profile);
 
+        if ($request->expectsJson()) {
+            $photos = $profile->photos()->get()->map(fn (TaarufProfilePhoto $p) => $this->serializePhoto($p));
+
+            return response()->json([
+                'ok' => true,
+                'message' => 'Foto baru berhasil dikompresi dan disimpan ke galeri.',
+                'photos' => $photos,
+            ]);
+        }
+
         return redirect()
             ->route('admin.photos.index')
             ->with('status', 'Foto baru berhasil dikompresi dan disimpan ke galeri.');
     }
 
-    public function updateVisibility(Request $request): RedirectResponse
+    public function updateVisibility(Request $request): RedirectResponse|JsonResponse
     {
         $profile = TaarufProfile::query()->firstOrFail();
 
@@ -76,12 +88,20 @@ class AdminPhotoController extends Controller
 
         $profile->update($validated);
 
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'message' => 'Mode privasi tampilan foto berhasil diperbarui.',
+                'photo_visibility' => $profile->photo_visibility,
+            ]);
+        }
+
         return redirect()
             ->route('admin.photos.index')
             ->with('status', 'Mode privasi tampilan foto berhasil diperbarui.');
     }
 
-    public function update(Request $request, TaarufProfilePhoto $photo): RedirectResponse
+    public function update(Request $request, TaarufProfilePhoto $photo): RedirectResponse|JsonResponse
     {
         $validated = $request->validate([
             'caption' => ['nullable', 'string', 'max:120'],
@@ -89,12 +109,20 @@ class AdminPhotoController extends Controller
 
         $photo->update($validated);
 
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'message' => 'Keterangan foto berhasil diperbarui.',
+                'photo' => $this->serializePhoto($photo->fresh()),
+            ]);
+        }
+
         return redirect()
             ->route('admin.photos.index')
             ->with('status', 'Keterangan foto berhasil diperbarui.');
     }
 
-    public function setPrimary(TaarufProfilePhoto $photo): RedirectResponse
+    public function setPrimary(Request $request, TaarufProfilePhoto $photo): RedirectResponse|JsonResponse
     {
         $profile = $photo->profile;
 
@@ -103,12 +131,44 @@ class AdminPhotoController extends Controller
 
         $this->syncProfilePrimaryPhoto($profile);
 
+        if ($request->expectsJson()) {
+            $photos = $profile->photos()->get()->map(fn (TaarufProfilePhoto $p) => $this->serializePhoto($p));
+
+            return response()->json([
+                'ok' => true,
+                'message' => 'Foto utama berhasil diganti.',
+                'primary_id' => $photo->id,
+                'photos' => $photos,
+            ]);
+        }
+
         return redirect()
             ->route('admin.photos.index')
             ->with('status', 'Foto utama berhasil diganti.');
     }
 
-    public function destroy(TaarufProfilePhoto $photo): RedirectResponse
+    public function toggleVisibility(Request $request, TaarufProfilePhoto $photo): RedirectResponse|JsonResponse
+    {
+        $photo->update(['is_visible' => ! $photo->is_visible]);
+
+        $message = $photo->is_visible
+            ? 'Foto ditampilkan di halaman publik.'
+            : 'Foto disembunyikan dari halaman publik.';
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'message' => $message,
+                'photo' => $this->serializePhoto($photo->fresh()),
+            ]);
+        }
+
+        return redirect()
+            ->route('admin.photos.index')
+            ->with('status', $message);
+    }
+
+    public function destroy(Request $request, TaarufProfilePhoto $photo): RedirectResponse|JsonResponse
     {
         $profile = $photo->profile;
         $wasPrimary = $photo->is_primary;
@@ -125,6 +185,16 @@ class AdminPhotoController extends Controller
 
         $this->syncProfilePrimaryPhoto($profile);
 
+        if ($request->expectsJson()) {
+            $photos = $profile->photos()->get()->map(fn (TaarufProfilePhoto $p) => $this->serializePhoto($p));
+
+            return response()->json([
+                'ok' => true,
+                'message' => 'Foto berhasil dihapus dari galeri.',
+                'photos' => $photos,
+            ]);
+        }
+
         return redirect()
             ->route('admin.photos.index')
             ->with('status', 'Foto berhasil dihapus dari galeri.');
@@ -134,5 +204,20 @@ class AdminPhotoController extends Controller
     {
         $primary = $profile->photos()->orderByDesc('is_primary')->orderBy('sort_order')->orderBy('id')->first();
         $profile->update(['photo_path' => $primary?->path]);
+    }
+
+    private function serializePhoto(TaarufProfilePhoto $photo): array
+    {
+        return [
+            'id' => $photo->id,
+            'url' => $photo->url,
+            'caption' => $photo->caption ?? '',
+            'is_primary' => (bool) $photo->is_primary,
+            'is_visible' => (bool) $photo->is_visible,
+            'update_url' => route('admin.photos.update', $photo),
+            'primary_url' => route('admin.photos.primary', $photo),
+            'toggle_url' => route('admin.photos.toggle', $photo),
+            'destroy_url' => route('admin.photos.destroy', $photo),
+        ];
     }
 }

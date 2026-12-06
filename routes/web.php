@@ -32,6 +32,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::patch('/foto/privasi', [AdminPhotoController::class, 'updateVisibility'])->name('photos.visibility');
         Route::patch('/foto/{photo}', [AdminPhotoController::class, 'update'])->name('photos.update');
         Route::patch('/foto/{photo}/utama', [AdminPhotoController::class, 'setPrimary'])->name('photos.primary');
+        Route::patch('/foto/{photo}/tampil', [AdminPhotoController::class, 'toggleVisibility'])->name('photos.toggle');
         Route::delete('/foto/{photo}', [AdminPhotoController::class, 'destroy'])->name('photos.destroy');
 
         Route::get('/pengajuan', [AdminInquiryController::class, 'index'])->name('inquiries.index');
