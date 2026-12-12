@@ -97,7 +97,7 @@
                             class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left text-[14px] font-medium text-[var(--cv-text)] hover:bg-[var(--cv-bg)]/60 transition-colors duration-150 cursor-pointer"
                         >
                             <span>{{ $faq['q'] }}</span>
-                            <i data-lucide="plus" data-accordion-icon class="w-4 h-4 text-[var(--cv-muted)] shrink-0 transition-transform duration-200" style="{{ $idx === 0 ? 'transform: rotate(45deg);' : '' }}"></i>
+                            <i data-lucide="plus" data-accordion-icon class="w-4 h-4 text-[var(--cv-muted)] shrink-0 transition-transform duration-200 {{ $idx === 0 ? 'rotate-45' : '' }}"></i>
                         </button>
                         <div id="faq-panel-{{ $idx }}" class="{{ $idx === 0 ? '' : 'hidden' }} px-5 pb-4 text-[13px] leading-relaxed text-[var(--cv-secondary)]">
                             {{ $faq['a'] }}
@@ -125,20 +125,13 @@
                                     href="{{ session('inquiry_whatsapp_url') }}"
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    data-auto-open-whatsapp
                                     class="inline-flex items-center justify-center gap-2 h-9 px-4 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white text-[13px] font-medium transition-colors duration-150"
                                 >
                                     <i data-lucide="message-circle" class="w-4 h-4"></i>
                                     <span>Kirim ke WhatsApp Perantara</span>
                                 </a>
                             </div>
-                            <script>
-                                window.addEventListener('DOMContentLoaded', function () {
-                                    var link = document.getElementById('inquiry-whatsapp-redirect');
-                                    if (link) {
-                                        window.open(link.href, '_blank', 'noopener,noreferrer');
-                                    }
-                                });
-                            </script>
                         @endif
                     </div>
                 @endif
@@ -153,6 +146,11 @@
 
                 <form action="{{ route('cv.inquiry.store') }}" method="POST" class="space-y-4">
                     @csrf
+                    <input type="hidden" name="_inquiry_ts" value="{{ \App\Http\Requests\StoreTaarufInquiryRequest::issueFormToken() }}">
+                    <div class="hidden" aria-hidden="true">
+                        <label for="website_url">Situs Web</label>
+                        <input id="website_url" name="website_url" type="text" value="" tabindex="-1" autocomplete="off">
+                    </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="space-y-1.5">
                             <label for="sender_name" class="block text-[13px] font-medium text-[var(--cv-text)]">Nama Pengaju / Wali</label>

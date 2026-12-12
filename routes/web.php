@@ -7,17 +7,21 @@ use App\Http\Controllers\Admin\AdminInquiryController;
 use App\Http\Controllers\Admin\AdminPhotoController;
 use App\Http\Controllers\Admin\AdminProfileController;
 use App\Http\Controllers\PublicCvController;
+use App\Http\Controllers\PublicPhotoController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicCvController::class, 'show'])->name('cv.show');
+Route::get('/foto-profil/{photo}', [PublicPhotoController::class, 'show'])->name('cv.photo.show');
 Route::post('/taaruf-request', [PublicCvController::class, 'storeInquiry'])
-    ->middleware('throttle:5,1')
+    ->middleware('throttle:taaruf-inquiry')
     ->name('cv.inquiry.store');
 
 Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::middleware('guest')->group(function (): void {
         Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('login');
-        Route::post('/login', [AdminAuthController::class, 'login'])->name('login.submit');
+        Route::post('/login', [AdminAuthController::class, 'login'])
+            ->middleware('throttle:admin-login')
+            ->name('login.submit');
     });
 
     Route::middleware('auth')->group(function (): void {

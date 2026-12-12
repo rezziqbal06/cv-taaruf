@@ -81,7 +81,7 @@
             </div>
         </form>
 
-        <form action="{{ route('admin.inquiries.destroy', $inquiry) }}" method="POST" onsubmit="return confirm('Hapus pengajuan ta\'aruf ini?')">
+        <form action="{{ route('admin.inquiries.destroy', $inquiry) }}" method="POST" data-confirm="Hapus pengajuan ta'aruf ini?">
             @csrf
             @method('DELETE')
             <button type="submit" class="text-[13px] text-[#DC2626] hover:underline cursor-pointer">

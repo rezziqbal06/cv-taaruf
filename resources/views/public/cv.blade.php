@@ -13,11 +13,6 @@
                 <p class="text-sm leading-relaxed text-[var(--cv-secondary)]">
                     Biodata ta'aruf sedang dalam pembaruan atau ditangguhkan sementara oleh pemilik profil.
                 </p>
-                <div class="pt-2">
-                    <a href="{{ route('admin.login') }}" class="inline-flex items-center justify-center h-10 px-5 rounded-full bg-[var(--cv-dark)] text-white text-sm font-medium hover:bg-[#27272A] transition-colors duration-150">
-                        Masuk sebagai Admin
-                    </a>
-                </div>
             </div>
         </main>
     @else

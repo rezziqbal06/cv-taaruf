@@ -62,27 +62,24 @@
                                     src="{{ $photoItem->url }}"
                                     alt="{{ $photoItem->caption ?: 'Foto profil ' . $profile->full_name . ' (' . ($index + 1) . ')' }}"
                                     data-carousel-img
-                                    data-blurred="{{ $isBlurred ? 'true' : 'false' }}"
-                                    class="w-full h-full object-cover object-top md:object-contain transition-[filter,transform] duration-300 {{ $isBlurred ? 'blur-lg scale-105' : '' }}"
+                                    class="w-full h-full object-cover object-top md:object-contain transition-[filter,transform] duration-300 {{ ($isBlurred && ! auth()->check()) ? 'scale-105' : '' }}"
                                 >
                             </div>
                         @endforeach
 
                         {{-- Mobile-only bottom readability scrim --}}
                         <div
-                            class="md:hidden absolute inset-0 z-[2] pointer-events-none"
-                            style="background: linear-gradient(to top, rgba(17, 17, 19, 0.86) 0%, rgba(17, 17, 19, 0.28) 30%, transparent 55%);"
+                            class="md:hidden absolute inset-0 z-[2] pointer-events-none cv-scrim-hero"
                             aria-hidden="true"
                         ></div>
 
-                        @if ($isBlurred)
-                            <button
-                                type="button"
-                                data-toggle-photo
-                                class="no-print absolute top-4 right-4 md:top-auto md:bottom-3 md:right-3 z-20 h-8 px-3 rounded-full bg-white/95 text-[var(--cv-text)] text-[12px] font-medium hover:bg-white transition-colors duration-150 cursor-pointer"
+                        @if ($isBlurred && ! auth()->check())
+                            <span
+                                class="no-print absolute top-4 right-4 md:top-auto md:bottom-3 md:right-3 z-20 inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/95 text-[var(--cv-text)] text-[12px] font-medium"
                             >
-                                Lihat Foto
-                            </button>
+                                <i data-lucide="shield" class="w-3.5 h-3.5 text-[var(--cv-muted)]"></i>
+                                <span>Foto Disamarkan</span>
+                            </span>
                         @endif
                     @else
                         <img
@@ -91,8 +88,7 @@
                             class="w-full h-full object-cover opacity-85"
                         >
                         <div
-                            class="md:hidden absolute inset-0 pointer-events-none"
-                            style="background: linear-gradient(to top, rgba(17, 17, 19, 0.88) 0%, rgba(17, 17, 19, 0.34) 40%, rgba(17, 17, 19, 0.20) 100%);"
+                            class="md:hidden absolute inset-0 pointer-events-none cv-scrim-hero-fallback"
                             aria-hidden="true"
                         ></div>
                     @endif

@@ -97,7 +97,7 @@
                     alt="{{ $secondaryPhoto ? 'Foto tambahan ' . $profile->full_name : 'Suasana rumah tangga yang tenang' }}"
                     class="absolute inset-0 w-full h-full object-cover opacity-70"
                 >
-                <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(17, 17, 19, 0.94) 0%, rgba(17, 17, 19, 0.45) 55%, rgba(17, 17, 19, 0.40) 100%);" aria-hidden="true"></div>
+                <div class="absolute inset-0 cv-scrim-family" aria-hidden="true"></div>
 
                 <div class="relative z-10 flex items-center justify-between text-xs text-white/80">
                     <span>Restu & Dukungan Keluarga</span>

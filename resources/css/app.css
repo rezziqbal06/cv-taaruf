@@ -73,6 +73,18 @@ html.reveal-ready [data-reveal].is-visible {
     font-variant-numeric: tabular-nums;
 }
 
+.cv-scrim-hero {
+    background: linear-gradient(to top, rgba(17, 17, 19, 0.86) 0%, rgba(17, 17, 19, 0.28) 30%, transparent 55%);
+}
+
+.cv-scrim-hero-fallback {
+    background: linear-gradient(to top, rgba(17, 17, 19, 0.88) 0%, rgba(17, 17, 19, 0.34) 40%, rgba(17, 17, 19, 0.2) 100%);
+}
+
+.cv-scrim-family {
+    background: linear-gradient(to top, rgba(17, 17, 19, 0.94) 0%, rgba(17, 17, 19, 0.45) 55%, rgba(17, 17, 19, 0.4) 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

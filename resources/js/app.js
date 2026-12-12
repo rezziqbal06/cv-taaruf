@@ -88,21 +88,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Blurred photo toggle for syar'i photo preview (applies to all carousel slides)
-    document.querySelectorAll('[data-toggle-photo]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const imgs = document.querySelectorAll('[data-carousel-img]');
-            if (imgs.length === 0) return;
-            const isBlurred = imgs[0].dataset.blurred === 'true';
-            imgs.forEach((img) => {
-                img.dataset.blurred = isBlurred ? 'false' : 'true';
-                img.classList.toggle('blur-lg', !isBlurred);
-                img.classList.toggle('scale-105', !isBlurred);
-            });
-            btn.textContent = isBlurred ? 'Samarkan Foto' : 'Lihat Foto';
-        });
-    });
-
     // Clean /unslop auto-advancing fade hero photo carousel (dots + mobile touch swipe)
     const carousel = document.querySelector('[data-hero-carousel]');
     if (carousel) {
@@ -190,7 +175,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const icon = trigger.querySelector('[data-accordion-icon]');
             if (icon) {
-                icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(45deg)';
+                icon.classList.toggle('rotate-45', !isOpen);
+            }
+        });
+    });
+
+    // Safe CSP-compliant WhatsApp redirect trigger after inquiry submission
+    const whatsappAutoOpen = document.querySelector('[data-auto-open-whatsapp]');
+    if (whatsappAutoOpen instanceof HTMLAnchorElement && whatsappAutoOpen.href.startsWith('https://wa.me/')) {
+        window.open(whatsappAutoOpen.href, '_blank', 'noopener,noreferrer');
+    }
+
+    // CSP-compliant confirmation prompt for destructive forms
+    document.querySelectorAll('form[data-confirm]').forEach((form) => {
+        form.addEventListener('submit', (e) => {
+            const msg = form.getAttribute('data-confirm');
+            if (msg && !window.confirm(msg)) {
+                e.preventDefault();
             }
         });
     });
