@@ -8,15 +8,15 @@
 @endphp
 
 @if ($hasFamilyDetails || $hasPersonality || $hasPermission)
-<section id="keluarga" data-cv-section data-reveal class="space-y-8">
+<section id="keluarga" data-cv-section class="space-y-8">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
-        <div class="md:col-span-4 flex items-center gap-2 text-[13px] text-[var(--cv-secondary)]">
+        <div data-reveal="slide-right" class="md:col-span-4 flex items-center gap-2 text-[13px] text-[var(--cv-secondary)]">
             <span class="w-1.5 h-1.5 rounded-full bg-[var(--cv-accent)]" aria-hidden="true"></span>
             <span class="font-mono text-xs text-[var(--cv-muted)] tabular-nums">02</span>
             <span>Keluarga & Kepribadian</span>
         </div>
 
-        <div class="md:col-span-8 space-y-2">
+        <div data-reveal="fade-up" data-reveal-delay="80" class="md:col-span-8 space-y-2">
             <h2 class="text-[24px] sm:text-[30px] leading-[1.2] tracking-[-0.02em] font-normal text-[var(--cv-text)] max-w-2xl">
                 Latar belakang keluarga yang mendukung serta muhasabah sifat dan aktivitas keseharian
             </h2>
@@ -28,7 +28,7 @@
         @if ($hasFamilyDetails || $hasPersonality)
             <div class="{{ $hasPermission ? 'lg:col-span-7' : 'lg:col-span-12' }} flex flex-col gap-4">
                 @if ($hasFamilyDetails)
-                    <div class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-5 sm:p-7 space-y-5 flex-1">
+                    <div data-reveal="slide-right" class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-5 sm:p-7 space-y-5 flex-1">
                         <div class="flex items-center justify-between border-b border-[var(--cv-border)] pb-3">
                             <h3 class="text-[16px] font-medium text-[var(--cv-text)]">Keluarga & Restu Orang Tua</h3>
                             <i data-lucide="users" class="w-4 h-4 text-[var(--cv-muted)]"></i>
@@ -66,14 +66,14 @@
                 @if ($hasPersonality)
                     <div class="grid grid-cols-1 {{ filled($profile->character_traits) && filled($profile->hobbies) ? 'sm:grid-cols-2' : '' }} gap-4">
                         @if (filled($profile->character_traits))
-                            <div class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-5 space-y-2">
+                            <div data-reveal="flip-up" data-reveal-delay="80" class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-5 space-y-2">
                                 <p class="text-[12px] text-[var(--cv-muted)]">Karakter & Muhasabah Diri</p>
                                 <p class="text-[14px] leading-relaxed text-[var(--cv-secondary)]">{{ $profile->character_traits }}</p>
                             </div>
                         @endif
 
                         @if (filled($profile->hobbies))
-                            <div class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-5 space-y-2">
+                            <div data-reveal="flip-up" data-reveal-delay="160" class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-5 space-y-2">
                                 <p class="text-[12px] text-[var(--cv-muted)]">Aktivitas & Hobi Bermanfaat</p>
                                 <p class="text-[14px] leading-relaxed text-[var(--cv-secondary)]">{{ $profile->hobbies }}</p>
                             </div>
@@ -91,7 +91,7 @@
                     : null;
             @endphp
 
-            <div class="{{ ($hasFamilyDetails || $hasPersonality) ? 'lg:col-span-5' : 'lg:col-span-12' }} relative rounded-[16px] overflow-hidden bg-[#191A1D] text-white p-6 sm:p-8 flex flex-col justify-between min-h-[340px]">
+            <div data-reveal="zoom-out" data-reveal-delay="120" class="{{ ($hasFamilyDetails || $hasPersonality) ? 'lg:col-span-5' : 'lg:col-span-12' }} relative rounded-[16px] overflow-hidden bg-[#191A1D] text-white p-6 sm:p-8 flex flex-col justify-between min-h-[340px]">
                 <img
                     src="{{ $secondaryPhoto ? $secondaryPhoto->url : asset('images/cv/section-family.webp') }}"
                     alt="{{ $secondaryPhoto ? 'Foto tambahan ' . $profile->full_name : 'Suasana rumah tangga yang tenang' }}"

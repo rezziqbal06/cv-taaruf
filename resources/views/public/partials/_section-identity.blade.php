@@ -1,12 +1,12 @@
-<section id="identitas" data-cv-section data-reveal class="space-y-8">
+<section id="identitas" data-cv-section class="space-y-8">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
-        <div class="md:col-span-4 flex items-center gap-2 text-[13px] text-[var(--cv-secondary)]">
+        <div data-reveal="slide-right" class="md:col-span-4 flex items-center gap-2 text-[13px] text-[var(--cv-secondary)]">
             <span class="w-1.5 h-1.5 rounded-full bg-[var(--cv-accent)]" aria-hidden="true"></span>
             <span class="font-mono text-xs text-[var(--cv-muted)] tabular-nums">01</span>
             <span>Identitas & Kondisi Fisik</span>
         </div>
 
-        <div class="md:col-span-8 space-y-4">
+        <div data-reveal="blur-up" data-reveal-delay="80" class="md:col-span-8 space-y-4">
             <h2 class="text-[24px] sm:text-[30px] leading-[1.2] tracking-[-0.02em] font-normal text-[var(--cv-text)] max-w-2xl">
                 Biodata pribadi, latar pendidikan, profesi, dan kesiapan nafkah sebagai bentuk kejujuran di awal ta'aruf
             </h2>
@@ -16,7 +16,7 @@
     {{-- 2x2 Architectural Cards Grid --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {{-- Card 1: Data Pribadi --}}
-        <div class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-5 sm:p-6 space-y-4">
+        <div data-reveal="slide-right" class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between border-b border-[var(--cv-border)] pb-3">
                 <h3 class="text-[15px] font-medium text-[var(--cv-text)]">Data Pribadi</h3>
                 <span class="font-mono text-xs text-[var(--cv-muted)]">01.A</span>
@@ -48,7 +48,7 @@
         </div>
 
         {{-- Card 2: Domisili & Kondisi Fisik --}}
-        <div class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-5 sm:p-6 space-y-4">
+        <div data-reveal="slide-left" data-reveal-delay="90" class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between border-b border-[var(--cv-border)] pb-3">
                 <h3 class="text-[15px] font-medium text-[var(--cv-text)]">Domisili & Fisik</h3>
                 <span class="font-mono text-xs text-[var(--cv-muted)]">01.B</span>
@@ -89,7 +89,7 @@
         </div>
 
         {{-- Card 3: Pendidikan & Pekerjaan --}}
-        <div class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-5 sm:p-6 space-y-4">
+        <div data-reveal="fade-up" data-reveal-delay="120" class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between border-b border-[var(--cv-border)] pb-3">
                 <h3 class="text-[15px] font-medium text-[var(--cv-text)]">Pendidikan & Profesi</h3>
                 <span class="font-mono text-xs text-[var(--cv-muted)]">01.C</span>
@@ -114,7 +114,7 @@
 
         {{-- Card 4: Kesiapan Nafkah & Tempat Tinggal --}}
         @if (filled($profile->income_range) || filled($profile->housing_readiness))
-            <div class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-5 sm:p-6 space-y-4">
+            <div data-reveal="zoom-in" data-reveal-delay="180" class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-5 sm:p-6 space-y-4">
                 <div class="flex items-center justify-between border-b border-[var(--cv-border)] pb-3">
                     <h3 class="text-[15px] font-medium text-[var(--cv-text)]">Kesiapan Nafkah & Hunian</h3>
                     <span class="font-mono text-xs text-[var(--cv-muted)]">01.D</span>
@@ -138,7 +138,7 @@
     </div>
 
     {{-- Minimalist Editorial Visual Strip --}}
-    <div class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-2">
+    <div data-reveal="clip-up" class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-2">
         <div class="relative aspect-[21/7] sm:aspect-[24/6] w-full rounded-[10px] overflow-hidden bg-[var(--cv-raised)]">
             <img src="{{ asset('images/cv/section-identity.webp') }}" alt="Buku catatan dan pena di atas meja batu minimalis" class="w-full h-full object-cover">
         </div>

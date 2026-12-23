@@ -86,7 +86,7 @@
             </div>
         </header>
 
-        <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 sm:pt-8 sm:pb-24 space-y-16 sm:space-y-24">
+        <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 sm:pt-8 sm:pb-24 space-y-16 sm:space-y-24 overflow-x-clip">
             @include('public.partials._hero', ['profile' => $profile])
 
             @include('public.partials._section-identity', ['profile' => $profile])
@@ -99,13 +99,13 @@
         {{-- Dark Monolith Editorial Footer (Inspired by Reference) --}}
         <footer class="no-print bg-[var(--cv-dark)] text-[#F4F4F5] overflow-hidden mt-8">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="pt-4 pb-6 border-b border-[var(--cv-border-dark)] overflow-hidden">
+                <div data-reveal="clip-up" class="pt-4 pb-6 border-b border-[var(--cv-border-dark)] overflow-hidden">
                     <p class="font-sans font-medium text-[44px] sm:text-[84px] md:text-[116px] leading-[0.88] tracking-[-0.04em] text-white/95 select-none truncate">
                         {{ $profile->kunyah ?: $profile->full_name }}
                     </p>
                 </div>
 
-                <div class="py-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                <div data-reveal="fade-up" data-reveal-delay="90" class="py-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
                     <div class="md:col-span-5 space-y-4">
                         <p class="inline-flex items-center gap-2 text-[12px] text-[#A1A1AA]">
                             <span class="w-1.5 h-1.5 rounded-full bg-[var(--cv-accent-light)]"></span>

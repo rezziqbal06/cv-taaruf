@@ -11,22 +11,32 @@ document.addEventListener('DOMContentLoaded', () => {
         },
     });
 
-    // Enable progressive reveal
+    // Enable progressive reveal with varied animations & stagger delays
     document.documentElement.classList.add('reveal-ready');
 
     const revealElements = document.querySelectorAll('[data-reveal]');
-    if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (revealElements.length > 0 && 'IntersectionObserver' in window && !prefersReducedMotion) {
+        revealElements.forEach((el) => {
+            const delay = el.getAttribute('data-reveal-delay');
+            if (delay) {
+                el.style.setProperty('--reveal-delay', `${delay}ms`);
+            }
+        });
+
         const revealObserver = new IntersectionObserver(
-            (entries, observer) => {
+            (entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
+                    } else if (entry.intersectionRatio === 0) {
+                        entry.target.classList.remove('is-visible');
                     }
                 });
             },
             {
-                rootMargin: '0px 0px -48px 0px',
+                rootMargin: '0px 0px -40px 0px',
                 threshold: 0.08,
             }
         );

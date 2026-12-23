@@ -1,17 +1,18 @@
-<section id="perantara" data-cv-section data-reveal class="space-y-10">
+<section id="perantara" data-cv-section class="space-y-10">
     {{-- Upper Split: Mediator Details + Adab FAQ Accordion (Mirroring FAQ Split in Reference) --}}
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-5 space-y-5">
-            <div class="flex items-center gap-2 text-[13px] text-[var(--cv-secondary)]">
+            <div data-reveal="slide-right" class="flex items-center gap-2 text-[13px] text-[var(--cv-secondary)]">
                 <span class="w-1.5 h-1.5 rounded-full bg-[var(--cv-accent)]" aria-hidden="true"></span>
                 <span class="font-mono text-xs text-[var(--cv-muted)] tabular-nums">05</span>
                 <span>Kontak Perantara & Tanya Jawab</span>
             </div>
 
-            <h2 class="text-[24px] sm:text-[30px] leading-[1.2] tracking-[-0.02em] font-normal text-[var(--cv-text)]">
+            <h2 data-reveal="blur-up" data-reveal-delay="80" class="text-[24px] sm:text-[30px] leading-[1.2] tracking-[-0.02em] font-normal text-[var(--cv-text)]">
                 Menjaga adab syar'i melalui perantara resmi dan wali
             </h2>
 
+            {{-- Hidden: Perantara Resmi card
             <div class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-5 sm:p-6 space-y-4">
                 <div class="space-y-1">
                     <p class="text-[12px] text-[var(--cv-muted)]">Perantara Resmi</p>
@@ -58,8 +59,9 @@
                     </a>
                 </div>
             </div>
+            --}}
 
-            <div class="hidden lg:block rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-2">
+            <div data-reveal="clip-up" data-reveal-delay="120" class="hidden lg:block rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-2">
                 <div class="aspect-[16/10] w-full rounded-[10px] overflow-hidden bg-[var(--cv-raised)]">
                     <img src="{{ asset('images/cv/hero-backdrop.webp') }}" alt="Halaman batu arsitektur minimalis dalam cahaya pagi" class="w-full h-full object-cover">
                 </div>
@@ -69,7 +71,7 @@
         {{-- Right: Interactive Adab FAQ Accordion + Pengajuan Form --}}
         <div class="lg:col-span-7 space-y-6">
             {{-- Adab & FAQ Accordion --}}
-            <div class="no-print rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] divide-y divide-[var(--cv-border)]">
+            <div data-reveal="fade-up" class="no-print rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] divide-y divide-[var(--cv-border)]">
                 @php
                     $faqs = [
                         [
@@ -107,7 +109,7 @@
             </div>
 
             {{-- Direct Ta'aruf Inquiry Form --}}
-            <div class="no-print rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-5 sm:p-7 space-y-5">
+            <div data-reveal="zoom-in" data-reveal-delay="120" class="no-print rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-5 sm:p-7 space-y-5">
                 <div class="space-y-1">
                     <h3 class="text-[17px] font-medium text-[var(--cv-text)]">Formulir Pengajuan Ta'aruf</h3>
                     <p class="text-[13px] text-[var(--cv-secondary)]">

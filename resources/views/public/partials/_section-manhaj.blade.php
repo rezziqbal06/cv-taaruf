@@ -1,6 +1,6 @@
-<section id="manhaj" data-cv-section data-reveal class="rounded-[20px] bg-[var(--cv-dark)] text-[#F4F4F5] p-6 sm:p-10 lg:p-12 space-y-8">
+<section id="manhaj" data-cv-section data-reveal="zoom-in" class="rounded-[20px] bg-[var(--cv-dark)] text-[#F4F4F5] p-6 sm:p-10 lg:p-12 space-y-8">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
-        <div class="md:col-span-8 space-y-3">
+        <div data-reveal="slide-right" data-reveal-delay="80" class="md:col-span-8 space-y-3">
             <div class="flex items-center gap-2 text-[13px] text-[#A1A1AA]">
                 <span class="w-1.5 h-1.5 rounded-full bg-[var(--cv-accent-light)]" aria-hidden="true"></span>
                 <span class="font-mono text-xs tabular-nums">03</span>
@@ -46,9 +46,13 @@
         ])->filter(fn ($block) => filled($block['text']))->values();
     @endphp
 
+    @php
+        $manhajAnimations = ['slide-right', 'fade-up', 'blur-up', 'slide-left'];
+    @endphp
+
     <div class="divide-y divide-[var(--cv-border-dark)] border-t border-[var(--cv-border-dark)]">
         @foreach ($manhajBlocks as $block)
-            <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+            <div data-reveal="{{ $manhajAnimations[$loop->index % count($manhajAnimations)] }}" data-reveal-delay="{{ $loop->index * 80 }}" class="py-7 grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
                 <div class="md:col-span-4 space-y-2.5">
                     <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[var(--cv-accent)] text-white font-mono text-[11px] tabular-nums">
                         {{ $block['num'] }}
@@ -65,7 +69,7 @@
                 </div>
 
                 @if ($loop->first)
-                    <div class="md:col-span-3">
+                    <div data-reveal="clip-up" data-reveal-delay="140" class="md:col-span-3">
                         <div class="aspect-[16/10] w-full rounded-[12px] overflow-hidden border border-[var(--cv-border-dark)] bg-[var(--cv-dark-card)]">
                             <img src="{{ asset('images/cv/section-manhaj.webp') }}" alt="Lembaran kitab terbuka dalam cahaya lembut" class="w-full h-full object-cover">
                         </div>

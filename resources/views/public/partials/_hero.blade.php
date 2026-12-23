@@ -1,4 +1,4 @@
-<section class="space-y-4" data-reveal>
+<section class="space-y-4">
     @php
         $galleryPhotos = $profile->photos->where('is_visible', true)->values();
         $hasPhotos = $galleryPhotos->isNotEmpty() && $profile->photo_visibility !== 'hidden';
@@ -8,6 +8,7 @@
 
     {{-- Architectural Hero Showcase Card (Mobile: original full-bleed | Desktop: split portrait frame) --}}
     <div
+        data-reveal="zoom-in"
         class="relative rounded-[20px] overflow-hidden bg-[#1D2024] text-white border border-[var(--cv-border)]"
         @if ($hasMultiple) data-hero-carousel data-total="{{ $galleryPhotos->count() }}" @endif
     >
@@ -15,14 +16,16 @@
             {{-- Text / Info Column (Overlay on Mobile, Left Split on Desktop) --}}
             <div class="relative z-10 flex-1 flex flex-col justify-between p-4 sm:p-6 md:p-9 lg:p-10 md:col-span-7">
                 <div class="flex items-start justify-between gap-3">
+                    {{-- Hidden: Ready status badge
                     <div class="inline-flex items-center rounded-[10px] bg-white/95 text-[var(--cv-text)] px-3.5 py-2 shadow-[0_1px_2px_rgba(0,0,0,0.08)] max-w-[260px]">
                         <div class="min-w-0 leading-tight">
                             <p class="text-[12px] font-medium truncate">{{ $profile->ready_status }}</p>
                             <p class="text-[11px] text-[var(--cv-muted)] truncate">{{ $profile->marital_status }}</p>
                         </div>
                     </div>
+                    --}}
 
-                    <div class="hidden md:block text-right text-[12px] text-white/80 font-mono tabular-nums leading-snug">
+                    <div class="hidden md:block md:ml-auto text-right text-[12px] text-white/80 font-mono tabular-nums leading-snug">
                         <p>{{ $profile->age }} tahun</p>
                         <p>{{ $profile->current_city }}</p>
                     </div>
@@ -99,7 +102,7 @@
 
     {{-- Hero Tagline cleanly below Hero Portrait --}}
     @if ($profile->hero_tagline)
-        <div class="rounded-[14px] border border-[var(--cv-border)] bg-[var(--cv-card)] px-4 py-3.5 sm:px-6 sm:py-4">
+        <div data-reveal="blur-up" data-reveal-delay="80" class="rounded-[14px] border border-[var(--cv-border)] bg-[var(--cv-card)] px-4 py-3.5 sm:px-6 sm:py-4">
             <p class="text-[14px] sm:text-[15px] leading-relaxed text-[var(--cv-secondary)]">
                 {{ $profile->hero_tagline }}
             </p>
@@ -119,7 +122,7 @@
         @endphp
 
         @foreach ($anchors as $item)
-            <div class="rounded-[12px] border border-[var(--cv-border)] bg-[var(--cv-card)] px-4 py-3 flex items-center gap-3">
+            <div data-reveal="fade-up" data-reveal-delay="{{ $loop->index * 70 }}" class="rounded-[12px] border border-[var(--cv-border)] bg-[var(--cv-card)] px-4 py-3 flex items-center gap-3">
                 <i data-lucide="{{ $item['icon'] }}" class="w-4 h-4 text-[var(--cv-muted)] shrink-0"></i>
                 <div class="min-w-0">
                     <p class="text-[11px] text-[var(--cv-muted)] leading-tight">{{ $item['label'] }}</p>

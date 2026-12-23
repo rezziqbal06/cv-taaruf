@@ -1,12 +1,12 @@
-<section id="visi-kriteria" data-cv-section data-reveal class="space-y-8">
+<section id="visi-kriteria" data-cv-section class="space-y-8">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
-        <div class="md:col-span-4 flex items-center gap-2 text-[13px] text-[var(--cv-secondary)]">
+        <div data-reveal="slide-right" class="md:col-span-4 flex items-center gap-2 text-[13px] text-[var(--cv-secondary)]">
             <span class="w-1.5 h-1.5 rounded-full bg-[var(--cv-accent)]" aria-hidden="true"></span>
             <span class="font-mono text-xs text-[var(--cv-muted)] tabular-nums">04</span>
             <span>Visi & Kriteria Pasangan</span>
         </div>
 
-        <div class="md:col-span-8">
+        <div data-reveal="blur-up" data-reveal-delay="80" class="md:col-span-8">
             <h2 class="text-[24px] sm:text-[30px] leading-[1.2] tracking-[-0.02em] font-normal text-[var(--cv-text)] max-w-2xl">
                 Arah rumah tangga sakinah mawaddah wa rahmah serta kriteria calon pendamping yang diharapkan
             </h2>
@@ -25,7 +25,7 @@
     <div class="grid grid-cols-1 {{ $gridCols }} gap-4 items-stretch">
         @if ($hasCard1)
             {{-- Card 01: Visi Rumah Tangga --}}
-            <article class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-6 space-y-4 flex flex-col justify-between">
+            <article data-reveal="slide-right" class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-6 space-y-4 flex flex-col justify-between">
                 <div class="space-y-4">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
@@ -54,7 +54,7 @@
 
         @if ($hasCard2)
             {{-- Card 02: Kriteria Utama (Featured Center Card) --}}
-            <article class="rounded-[16px] bg-[var(--cv-dark)] text-white p-6 space-y-4 flex flex-col justify-between">
+            <article data-reveal="flip-up" data-reveal-delay="100" class="rounded-[16px] bg-[var(--cv-dark)] text-white p-6 space-y-4 flex flex-col justify-between">
                 <div class="space-y-4">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
@@ -72,7 +72,7 @@
 
         @if ($hasCard3)
             {{-- Card 03: Hal yang Fleksibel --}}
-            <article class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-6 space-y-4 flex flex-col justify-between">
+            <article data-reveal="slide-left" data-reveal-delay="180" class="rounded-[16px] border border-[var(--cv-border)] bg-[var(--cv-card)] p-6 space-y-4 flex flex-col justify-between">
                 <div class="space-y-4">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
